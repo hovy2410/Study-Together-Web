@@ -1,0 +1,13 @@
+# Thư mục thư viện nặng
+node_modules/
+client/node_modules/
+server/node_modules/
+client/dist/
+
+# File chứa mật khẩu & khóa bí mật (TUYỆT ĐỐI KHÔNG PUSH)
+.env
+client/.env
+server/.env
+
+# File hệ thống
+.DS_Store
