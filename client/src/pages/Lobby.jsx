@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { Plus, Users, LogOut, Coins, Flame, Trophy, Clock } from 'lucide-react';
+import { API_URL } from '../config';
+import { Plus, Users, LogOut, Coins, Flame, Trophy, Clock, Search } from 'lucide-react';
 import StudyStatsChart from '../components/StudyStatsChart';
 
 export default function Lobby() {
@@ -12,6 +13,7 @@ export default function Lobby() {
   const [rooms, setRooms] = useState([]);
   const [leaderboard, setLeaderboard] = useState([]);
   const [selectedTopic, setSelectedTopic] = useState('Tất cả');
+  const [searchQuery, setSearchQuery] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newRoom, setNewRoom] = useState({ name: '', topic: 'Lập trình' });
 
@@ -19,7 +21,7 @@ export default function Lobby() {
 
   const fetchRooms = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/rooms');
+      const res = await axios.get(`${API_URL}/api/rooms`);
       setRooms(res.data);
     } catch (err) {
       console.error('Lỗi tải danh sách phòng:', err);
@@ -28,7 +30,7 @@ export default function Lobby() {
 
   const fetchLeaderboard = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/users/leaderboard');
+      const res = await axios.get(`${API_URL}/api/users/leaderboard`);
       setLeaderboard(res.data);
     } catch (err) {
       console.error('Lỗi tải bảng xếp hạng:', err);
@@ -39,7 +41,7 @@ export default function Lobby() {
 
   const fetchStats = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/users/stats', {
+      const res = await axios.get(`${API_URL}/api/users/stats`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setStats(res.data);
@@ -62,7 +64,7 @@ export default function Lobby() {
     e.preventDefault();
     if (!newRoom.name.trim()) return;
     try {
-      const res = await axios.post('http://localhost:5000/api/rooms', newRoom, {
+      const res = await axios.post(`${API_URL}/api/rooms`, newRoom, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setIsModalOpen(false);
@@ -79,9 +81,16 @@ export default function Lobby() {
     navigate('/');
   };
 
-  const filteredRooms = selectedTopic === 'Tất cả'
-    ? rooms
-    : rooms.filter(r => r.topic === selectedTopic);
+  // Lọc danh sách phòng dựa trên chủ đề và tìm kiếm
+  const filteredRooms = rooms.filter(room => {
+    const matchTopic = selectedTopic === 'Tất cả' || room.topic === selectedTopic;
+    const cleanQuery = searchQuery.trim().toLowerCase().replace(/^#/, '');
+    const matchSearch =
+      !cleanQuery ||
+      room.name.toLowerCase().includes(cleanQuery) ||
+      room.roomCode.toLowerCase().includes(cleanQuery);
+  return matchTopic && matchSearch;
+});
 
   // Huy chương cho Top 1, 2, 3
   const getRankBadge = (index) => {
@@ -130,21 +139,34 @@ export default function Lobby() {
         
         {/* CỘT TRÁI: Danh sách phòng học */}
         <div className="lg:col-span-2">
-          {/* Bộ lọc chủ đề */}
-          <div className="flex items-center gap-2 flex-wrap mb-6">
-            {topics.map(topic => (
-              <button
-                key={topic}
-                onClick={() => setSelectedTopic(topic)}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition ${
-                  selectedTopic === topic
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-900 text-slate-400 hover:text-white border border-white/5'
-                }`}
-              >
-                {topic}
-              </button>
-            ))}
+          {/* Bộ lọc chủ đề & Thanh tìm kiếm */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div className="flex items-center gap-2 flex-wrap">
+              {topics.map(topic => (
+                <button
+                  key={topic}
+                  onClick={() => setSelectedTopic(topic)}
+                  className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition ${
+                    selectedTopic === topic
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-slate-900 text-slate-400 hover:text-white border border-white/5'
+                  }`}>
+                  {topic}
+                </button>
+              ))}
+            </div>
+
+            {/* Ô tìm kiếm tên hoặc mã phòng */}
+            <div className="relative w-full sm:w-60 shrink-0">
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Tìm tên hoặc #mã phòng..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-slate-900/90 border border-white/10 focus:border-indigo-500 rounded-xl pl-9 pr-3 py-1.5 text-sm text-white placeholder-slate-500 focus:outline-none transition"
+              />
+            </div>
           </div>
 
           {/* Lưới các phòng */}
