@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import axios from 'axios';
+import { API_URL } from '../config';
 import { ArrowLeft, Users, Coins, Flame, Store, Target, Copy, Check } from 'lucide-react';
 import PomodoroTimer from '../components/PomodoroTimer';
 import TodoList from '../components/TodoList';
@@ -30,7 +31,7 @@ export default function StudyRoom() {
   const activeBgObj = BACKGROUNDS.find(b => b.id === (currentUser?.activeBg || 'bg_default')) || BACKGROUNDS[0];
 
   useEffect(() => {
-    const newSocket = io('http://localhost:5000');
+    const newSocket = io(API_URL);
     setSocket(newSocket);
 
     newSocket.emit('join-room', {
@@ -70,7 +71,7 @@ export default function StudyRoom() {
     if (!token) return;
     try {
       const res = await axios.post(
-        'http://localhost:5000/api/users/complete-session',
+        `${API_URL}/api/users/complete-session`,
         { minutes: 25 },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -120,6 +121,16 @@ export default function StudyRoom() {
             #{roomCode}
             {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
           </button>
+
+          {/* Hiển thị Tên phòng & Chủ đề */}
+          {room && (
+            <div className="hidden sm:flex items-center gap-2 bg-slate-900/70 backdrop-blur-md border border-white/10 px-3.5 py-2 rounded-xl text-xs">
+              <span className="font-semibold text-white truncate max-w-[180px]">{room.name}</span>
+              <span className="bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-md font-medium">
+                {room.topic}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Thành viên đang học + Mục tiêu của từng người */}
