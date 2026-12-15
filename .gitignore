@@ -4,7 +4,7 @@ client/node_modules/
 server/node_modules/
 client/dist/
 
-# File chứa mật khẩu & khóa bí mật (TUYỆT ĐỐI KHÔNG PUSH)
+# File chứa mật khẩu & khóa bí mật
 .env
 client/.env
 server/.env
