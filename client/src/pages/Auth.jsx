@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
+import { API_URL } from '../config';
 import { useNavigate } from 'react-router-dom';
 
 export default function Auth() {
@@ -12,11 +13,11 @@ export default function Auth() {
     e.preventDefault();
     setError('');
     try {
-      const url = isLogin 
-        ? 'http://localhost:5000/api/auth/login' 
-        : 'http://localhost:5000/api/auth/register';
-      
-      const res = await axios.post(url, formData);
+  const url = isLogin
+    ? `${API_URL}/api/auth/login`
+    : `${API_URL}/api/auth/register`;
+  
+  const res = await axios.post(url, formData);
 
       if (isLogin) {
         localStorage.setItem('token', res.data.token);

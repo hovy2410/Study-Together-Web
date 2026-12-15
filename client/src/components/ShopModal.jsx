@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
+import { API_URL } from '../config';
 import { X, Coins, Check, Lock, Image as ImageIcon, Music } from 'lucide-react';
 import { BACKGROUNDS, SOUNDS } from '../data/storeItems';
 
@@ -17,7 +18,7 @@ export default function ShopModal({ isOpen, onClose, user, onUserUpdate }) {
     setLoadingId(itemId);
     try {
       const res = await axios.post(
-        'http://localhost:5000/api/users/buy-item',
+        `${API_URL}/api/users/buy-item`,
         { itemId },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -33,7 +34,7 @@ export default function ShopModal({ isOpen, onClose, user, onUserUpdate }) {
   const handleEquipBg = async (bgId) => {
     try {
       const res = await axios.post(
-        'http://localhost:5000/api/users/equip-bg',
+        `${API_URL}/api/users/equip-bg`,
         { bgId },
         { headers: { Authorization: `Bearer ${token}` } }
       );
