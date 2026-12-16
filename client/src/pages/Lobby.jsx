@@ -11,6 +11,7 @@ export default function Lobby() {
   const [user] = useState(() => JSON.parse(localStorage.getItem('user')));
 
   const [rooms, setRooms] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [leaderboard, setLeaderboard] = useState([]);
   const [selectedTopic, setSelectedTopic] = useState('Tất cả');
   const [searchQuery, setSearchQuery] = useState('');
@@ -25,6 +26,8 @@ export default function Lobby() {
       setRooms(res.data);
     } catch (err) {
       console.error('Lỗi tải danh sách phòng:', err);
+    } finally {
+    setLoading(false);
     }
   };
 
@@ -170,7 +173,11 @@ export default function Lobby() {
           </div>
 
           {/* Lưới các phòng */}
-          {filteredRooms.length === 0 ? (
+          {loading ? (
+            <div className="bg-slate-900/50 border border-white/10 rounded-2xl p-12 text-center text-slate-400 animate-pulse">
+              Đang kết nối máy chủ và tải danh sách phòng học...
+            </div>
+          ) : filteredRooms.length === 0 ? (
             <div className="bg-slate-900/50 border border-white/10 rounded-2xl p-12 text-center text-slate-400">
               Chưa có phòng học nào ở chủ đề này. Hãy bấm <b>Tạo phòng học</b> để mở phòng mới nhé!
             </div>
@@ -209,7 +216,7 @@ export default function Lobby() {
           )}
         </div>
         {/* CỘT PHẢI: Biểu đồ & Bảng xếp hạng */}
-      <div>
+        <div>
         
   <StudyStatsChart stats={stats} />
 
