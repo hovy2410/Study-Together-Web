@@ -145,7 +145,7 @@ export default function Lobby() {
           <img
             src="/logo.png"
             alt="Study Together Logo"
-            className="w-10 h-10 rounded-xl object-contain bg-white p-1 shadow-xs border border-slate-200/70"
+            className="w-11 h-11 object-contain"
           />
           <div>
             <div className="flex items-center gap-2">

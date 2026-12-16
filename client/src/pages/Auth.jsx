@@ -130,7 +130,7 @@ export default function Auth() {
           <img
             src="/logo.png"
             alt="Study Together Logo"
-            className="w-14 h-14 mx-auto mb-3 rounded-2xl object-contain bg-white p-1.5 shadow-sm border border-slate-200/80"
+            className="w-16 h-16 mx-auto mb-3 object-contain"
           />
           <h2 className="text-2xl font-extrabold text-center mb-1.5 bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
             Study Together
