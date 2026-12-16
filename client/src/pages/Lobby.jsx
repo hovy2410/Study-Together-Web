@@ -141,24 +141,31 @@ export default function Lobby() {
           darkMode ? 'border-white/10' : 'border-slate-200'
         }`}
       >
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-              Study Together
-            </h1>
-            <span
-              className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full ${
-                darkMode
-                  ? 'bg-indigo-500/20 text-indigo-300'
-                  : 'bg-indigo-100 text-indigo-700'
-              }`}
-            >
-              <Sparkles size={11} /> Focus Space
-            </span>
+        <div className="flex items-center gap-3">
+          <img
+            src="/logo.png"
+            alt="Study Together Logo"
+            className="w-10 h-10 rounded-xl object-contain bg-white p-1 shadow-xs border border-slate-200/70"
+          />
+          <div>
+            <div className="flex items-center gap-2">
+              <h1 className="text-2xl font-extrabold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+                Study Together
+              </h1>
+              <span
+                className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                  darkMode
+                    ? 'bg-indigo-500/20 text-indigo-300'
+                    : 'bg-indigo-100 text-indigo-700'
+                }`}
+              >
+                <Sparkles size={11} /> Focus Space
+              </span>
+            </div>
+            <p className={`text-sm mt-0.5 ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
+              Chào mừng trở lại, <b className={darkMode ? 'text-white' : 'text-slate-900'}>{user?.username}</b>! Hôm nay bạn muốn chinh phục mục tiêu gì?
+            </p>
           </div>
-          <p className={`text-sm mt-0.5 ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
-            Chào mừng trở lại, <b className={darkMode ? 'text-white' : 'text-slate-900'}>{user?.username}</b>! Hôm nay bạn muốn chinh phục mục tiêu gì?
-          </p>
         </div>
 
         <div className="flex items-center gap-3 flex-wrap">

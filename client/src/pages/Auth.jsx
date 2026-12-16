@@ -127,6 +127,11 @@ export default function Auth() {
               : 'bg-white border-slate-200/90 shadow-xl shadow-slate-200/50'
           }`}
         >
+          <img
+            src="/logo.png"
+            alt="Study Together Logo"
+            className="w-14 h-14 mx-auto mb-3 rounded-2xl object-contain bg-white p-1.5 shadow-sm border border-slate-200/80"
+          />
           <h2 className="text-2xl font-extrabold text-center mb-1.5 bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
             Study Together
           </h2>
