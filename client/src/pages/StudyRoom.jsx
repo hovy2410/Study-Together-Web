@@ -237,9 +237,9 @@ export default function StudyRoom() {
         </div>
       </div>
 
-      {/* Khu vực 3 cột ở giữa */}
+     {/* Khu vực 3 cột ở giữa */}
       <div className="flex flex-col xl:flex-row items-center justify-center gap-6 my-auto py-6">
-        <TodoList />
+        <TodoList darkMode={darkMode} />
 
         {/* Cột giữa: Ô nhập mục tiêu công khai + Đồng hồ Pomodoro */}
         <div className="flex flex-col items-center gap-4 w-full max-w-md">
@@ -268,12 +268,16 @@ export default function StudyRoom() {
             </button>
           </form>
 
-          <PomodoroTimer onStatusChange={handleStatusChange} onFocusComplete={handleFocusComplete} />
+          <PomodoroTimer
+            onStatusChange={handleStatusChange}
+            onFocusComplete={handleFocusComplete}
+            darkMode={darkMode}
+          />
         </div>
 
-        <RoomChat socket={socket} roomCode={roomCode} username={currentUser?.username} />
+        <RoomChat socket={socket} roomCode={roomCode} username={currentUser?.username} darkMode={darkMode} />
       </div>
-
+      
       {/* Bottom Bar */}
       <div className="flex justify-start">
         <MusicMixer unlockedSounds={currentUser?.unlockedSounds} />
