@@ -12,33 +12,32 @@ const generateRoomCode = () => {
 // 1. LẤY DANH SÁCH PHÒNG CÔNG KHAI (Cho trang Lobby)
 router.get('/', async (req, res) => {
   try {
-    // Lấy phòng công khai, kèm thông tin tên chủ phòng (populate)
-    const rooms = await Room.find({ isPrivate: false })
-      .populate('hostId', 'username')
-      .sort({ createdAt: -1 }); // Phòng mới tạo hiện lên đầu
+    const rooms = await Room.find()
+      .populate('host', 'username')
+      .sort({ createdAt: -1 });
     res.json(rooms);
-  } catch (error) {
-    res.status(500).json({ message: 'Lỗi lấy danh sách phòng', error: error.message });
+  } catch (err) {
+    res.status(500).json({ message: 'Lỗi lấy danh sách phòng' });
   }
 });
 
 // 2. TẠO PHÒNG HỌC MỚI (Yêu cầu đăng nhập qua middleware 'protect')
 router.post('/', protect, async (req, res) => {
   try {
-    const { name, category, backgroundUrl, isPrivate } = req.body;
+    const { name, topic } = req.body;
+    const roomCode = generateRoomCode();
 
     const newRoom = await Room.create({
-      roomCode: generateRoomCode(),
       name,
-      category,
-      backgroundUrl: backgroundUrl || '/backgrounds/lofi-rain.jpg',
-      isPrivate: isPrivate || false,
-      hostId: req.user.id // Lấy từ token đã giải mã ở middleware
+      topic: topic || 'Khác',
+      roomCode,
+      host: req.user._id || req.user.id
     });
 
-    res.status(201).json(newRoom);
-  } catch (error) {
-    res.status(500).json({ message: 'Lỗi khi tạo phòng mới', error: error.message });
+    const populatedRoom = await Room.findById(newRoom._id).populate('host', 'username');
+    res.status(201).json(populatedRoom);
+  } catch (err) {
+    res.status(500).json({ message: 'Lỗi tạo phòng học' });
   }
 });
 

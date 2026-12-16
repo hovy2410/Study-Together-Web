@@ -1,12 +1,11 @@
 const mongoose = require('mongoose');
 
 const roomSchema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true },
+  topic: { type: String, default: 'Khác' },
   roomCode: { type: String, required: true, unique: true },
-  name: { type: String, required: true },
-  category: { type: String, enum: ['Lập trình', 'Ngoại ngữ', 'Ôn thi', 'Đọc sách'], default: 'Ôn thi' },
-  hostId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  backgroundUrl: { type: String, default: '/backgrounds/lofi-rain.jpg' },
-  isPrivate: { type: Boolean, default: false }
-}, { timestamps: true });
+  host: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  createdAt: { type: Date, default: Date.now }
+});
 
 module.exports = mongoose.model('Room', roomSchema);
